@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: file:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>アイラ (ISLA) 公式紹介サイト ｜ 描いたキャラが、島でくらしだす。</title>
+<meta name="description" content="自分で描いたキャラが島でくらす、のんびり島ぐらしゲーム『アイラ』。仲間のコロに命令カードで仕事をたのみ、家・工場・博物館・船をつくろう。深い海、ウミガメ、雲の上まで。インストール不要。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アイラ (ISLA) 公式紹介サイト">
+<meta property="og:description" content="描いたキャラが、島でくらしだす。命令カードで仲間に仕事をたのむ、のんびり島ぐらしゲーム。">
+<meta name="theme-color" content="#1f8f86">
+<link rel="icon" type="image/png" href="きらめく南国島と珊瑚帆船.png">
+<link rel="apple-touch-icon" href="きらめく南国島と珊瑚帆船.png">
+<style>
+  :root {
+    --sky: #7fd3f7;
+    --sky-deep: #38b6f0;
+    --sea: #1f8f86;
+    --sea-deep: #146f69;
+    --grass: #5aa94f;
+    --sand: #fbf1cf;
+    --cream: #fffaf0;
+    --roof: #e9775b;
+    --sun: #ffd25e;
+    --ink: #33403f;
+    --ink-sub: #566463;
+    --ink-muted: #7a8786;
+    --card: #ffffff;
+    --line: rgba(31, 143, 134, 0.22);
+    --font-sans: "Hiragino Maru Gothic ProN", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Meiryo", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    line-height: 1.75;
+    overflow-x: hidden;
+    background: linear-gradient(180deg, #e6f7fd 0%, #f4fbf8 40%, var(--cream) 100%);
+  }
+
+  .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 40px; }
+
+  /* ナビ */
+  .navbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .btn-back-portal {
+    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    background: rgba(31, 143, 134, 0.08); border: 1px solid rgba(31, 143, 134, 0.4);
+    color: var(--sea-deep); text-decoration: none; padding: 5px 10px;
+    border-radius: 999px; font-size: 0.75rem; font-weight: 800; white-space: nowrap;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); min-width: 0; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; flex-shrink: 0; box-shadow: 0 2px 8px rgba(20, 111, 105, 0.25); }
+  .brand-text { font-size: 1.1rem; font-weight: 900; white-space: nowrap; color: var(--sea-deep); }
+  .brand-text small { font-size: 0.7rem; letter-spacing: 2px; margin-left: 4px; color: var(--ink-muted); }
+  .nav-links { display: flex; align-items: center; gap: 16px; list-style: none; }
+  .nav-links a { color: var(--ink-sub); text-decoration: none; font-size: 0.86rem; font-weight: 800; white-space: nowrap; }
+  .nav-links a:hover { color: var(--sea); }
+  .btn-play-nav {
+    background: linear-gradient(135deg, var(--roof), #f29a5b); color: #fff !important;
+    padding: 7px 18px; border-radius: 999px; box-shadow: 0 4px 12px rgba(233, 119, 91, 0.35);
+  }
+  .mobile-quick-nav {
+    display: none; overflow-x: auto; gap: 8px; padding: 4px 40px 10px; scroll-padding: 0 40px; scrollbar-width: none;
+  }
+  .mobile-quick-nav::-webkit-scrollbar { display: none; }
+  .mobile-quick-nav a {
+    flex-shrink: 0; text-decoration: none; color: var(--ink-sub);
+    background: #fff; border: 1px solid var(--line);
+    padding: 3px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; white-space: nowrap;
+  }
+
+  /* ヒーロー（時間で、空とロゴが変わる） */
+  .hero {
+    position: relative; overflow: hidden; text-align: center;
+    padding: 44px 0 88px;
+    background: linear-gradient(180deg, var(--sky) 0%, var(--sky-deep) 55%, #43b9b0 85%, var(--sea) 100%);
+    color: #fff;
+  }
+  .hero.sunset { background: linear-gradient(180deg, #ffc58f 0%, #f79a6e 45%, #c97a8e 75%, #2f8c94 100%); }
+  .hero.night { background: linear-gradient(180deg, #16234d 0%, #24366f 50%, #2a5c82 82%, #1f6f78 100%); }
+  .hero::after { /* 波打ちぎわ */
+    content: ""; position: absolute; left: -5%; right: -5%; bottom: -40px; height: 90px;
+    background: var(--sand); border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .hero-sun {
+    position: absolute; top: 30px; right: 9%; width: 92px; height: 92px; border-radius: 50%;
+    background: var(--sun); box-shadow: 0 0 60px 20px rgba(255, 210, 94, 0.55);
+  }
+  .hero.sunset .hero-sun { top: 120px; background: #ffb35c; box-shadow: 0 0 70px 24px rgba(255, 160, 90, 0.6); }
+  .hero.night .hero-sun { width: 64px; height: 64px; background: #fdf3c4; box-shadow: 0 0 40px 10px rgba(253, 243, 196, 0.35); }
+  .hero-star { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #fff; opacity: 0; }
+  .hero.night .hero-star { opacity: 0.85; }
+  .hero-cloud { position: absolute; background: rgba(255, 255, 255, 0.85); border-radius: 999px; }
+  .hero.night .hero-cloud { background: rgba(200, 215, 255, 0.25); }
+  .hero-cloud.c1 { top: 70px; left: 7%; width: 120px; height: 38px; animation: drift 14s ease-in-out infinite; }
+  .hero-cloud.c2 { top: 150px; left: 70%; width: 86px; height: 28px; animation: drift 18s ease-in-out infinite reverse; }
+  @keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(26px); } }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block; padding: 5px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.6);
+    font-size: 0.8rem; font-weight: 800; margin-bottom: 14px;
+  }
+  .hero-logo { margin: 0 auto 8px; line-height: 0; }
+  .hero-logo img {
+    width: min(540px, 100%); height: auto; display: block; margin: 0 auto;
+    filter: drop-shadow(0 10px 18px rgba(10, 60, 90, 0.3)); animation: float 4s ease-in-out infinite;
+  }
+  .hero-logo .logo-text { display: none; font-size: clamp(2.4rem, 8vw, 4rem); font-weight: 900; line-height: 1.2; text-shadow: 0 3px 12px rgba(10, 70, 90, 0.35); }
+  .hero-logo.noimg { line-height: 1.2; }
+  .hero-logo.noimg img { display: none; }
+  .hero-logo.noimg .logo-text { display: block; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .hero-logo img, .hero-cloud { animation: none; } }
+  .hero-catch { font-size: clamp(1.15rem, 3vw, 1.6rem); font-weight: 900; margin-bottom: 12px; text-shadow: 0 2px 8px rgba(10, 70, 90, 0.4); }
+  .hero-sub { font-size: clamp(0.92rem, 2.2vw, 1.05rem); max-width: 660px; margin: 0 auto 28px; font-weight: 700; text-shadow: 0 1px 6px rgba(10, 70, 90, 0.45); }
+  .btn-huge-play {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 16px 44px; border-radius: 18px; font-size: 1.2rem; font-weight: 900;
+    color: #fff; text-decoration: none;
+    background: linear-gradient(135deg, var(--roof), #f29a5b);
+    box-shadow: 0 8px 0 #c05a42, 0 14px 26px rgba(150, 60, 40, 0.3);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-huge-play:hover { transform: translateY(2px); box-shadow: 0 6px 0 #c05a42, 0 10px 20px rgba(150, 60, 40, 0.3); }
+  .hero-time { margin-top: 18px; font-size: 0.78rem; font-weight: 800; opacity: 0.9; }
+
+  /* 数字 */
+  .stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+    margin: 28px 0 76px;
+  }
+  .stat-card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; text-align: center; box-shadow: 0 4px 14px rgba(31, 143, 134, 0.08); }
+  .stat-num { font-size: 2.1rem; font-weight: 900; line-height: 1.15; color: var(--sea); }
+  .stat-num small { font-size: 1rem; }
+  .stat-label { font-size: 0.9rem; font-weight: 900; margin-top: 4px; }
+  .stat-sub { font-size: 0.76rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* セクション */
+  .section-wrap { margin-bottom: 84px; scroll-margin-top: 110px; }
+  .section-head { text-align: center; margin-bottom: 32px; }
+  .section-badge {
+    display: inline-block; padding: 3px 14px; border-radius: 999px;
+    background: rgba(31, 143, 134, 0.1); color: var(--sea-deep);
+    font-size: 0.72rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 8px;
+  }
+  .section-title { font-size: clamp(1.45rem, 3.6vw, 2.1rem); font-weight: 900; margin-bottom: 8px; }
+  .section-desc { color: var(--ink-sub); font-size: 0.93rem; max-width: 620px; margin: 0 auto; }
+
+  /* 3ステップ */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; position: relative; }
+  .step-no {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--sea); color: #fff;
+    font-weight: 900; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+  .step p { font-size: 0.86rem; color: var(--ink-sub); }
+
+  /* コロの命令 体験 */
+  .demo-box {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 24px; padding: 22px;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center;
+    box-shadow: 0 6px 20px rgba(31, 143, 134, 0.1);
+  }
+  .demo-canvas-wrap { background: #e9f6f3; border-radius: 18px; padding: 10px; min-width: 0; }
+  #koroCanvas { width: 100%; height: auto; display: block; border-radius: 12px; }
+  .demo-side { min-width: 0; }
+  .demo-side h3 { font-size: 1.15rem; font-weight: 900; margin-bottom: 6px; }
+  .demo-side p { font-size: 0.86rem; color: var(--ink-sub); }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 12px; }
+  .preset-btn {
+    font-family: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    background: #fff; color: var(--ink); border: 1.5px solid var(--line);
+    padding: 7px 13px; border-radius: 999px;
+  }
+  .preset-btn[aria-pressed="true"] { background: var(--sea); border-color: var(--sea); color: #fff; }
+  .card-row { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; }
+  .op-card {
+    font-size: 0.76rem; font-weight: 900; color: #fff; padding: 6px 10px; border-radius: 10px;
+    border: 2px solid transparent; transition: transform 0.15s;
+  }
+  .op-card.now { border-color: #33403f; transform: translateY(-3px); }
+  .demo-count { margin-top: 12px; font-size: 0.85rem; font-weight: 800; color: var(--sea-deep); background: rgba(31, 143, 134, 0.08); border-radius: 10px; padding: 8px 12px; }
+
+  /* できること */
+  .feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .feat-card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; min-width: 0; }
+  .feat-emoji { font-size: 1.7rem; line-height: 1; margin-bottom: 8px; }
+  .feat-card h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 6px; }
+  .feat-card p { font-size: 0.85rem; color: var(--ink-sub); }
+
+  /* 海と空のぼうけん */
+  .adv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .adv-card { border-radius: 22px; padding: 22px; color: #fff; min-width: 0; position: relative; overflow: hidden; }
+  .adv-card.sea { background: linear-gradient(150deg, #2fb3c4, #1b6f9a); }
+  .adv-card.deep { background: linear-gradient(150deg, #24508a, #101f4a); }
+  .adv-card.turtle { background: linear-gradient(150deg, #3fbf9a, #1f7f7a); }
+  .adv-card.sky { background: linear-gradient(150deg, #9fc8ff, #c9a8f0); color: #2e2a55; }
+  .adv-emoji { font-size: 2rem; line-height: 1; margin-bottom: 8px; }
+  .adv-card h3 { font-size: 1.1rem; font-weight: 900; margin-bottom: 6px; }
+  .adv-card p { font-size: 0.86rem; opacity: 0.95; }
+  .adv-card .tagline { display: inline-block; margin-top: 10px; font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); }
+  .adv-card.sky .tagline { background: rgba(255, 255, 255, 0.55); }
+
+  /* 島の地図（場所） */
+  .isle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .isle-chip { background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--grass); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+  .isle-chip.sea { border-left-color: var(--sky-deep); }
+  .isle-chip.fac { border-left-color: var(--roof); }
+  .isle-chip.cave { border-left-color: #8a7a6a; }
+  .isle-chip.sky { border-left-color: #b49be8; }
+  .isle-name { font-weight: 900; font-size: 0.95rem; }
+  .isle-what { font-size: 0.8rem; color: var(--ink-sub); }
+
+  /* 1日 */
+  .day-box { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+  .day-bar { display: flex; height: 18px; border-radius: 999px; overflow: hidden; margin: 6px 0 14px; }
+  .day-bar span { display: block; height: 100%; }
+  .wx-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .wx-chip { background: #f3faf9; border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font-size: 0.82rem; font-weight: 800; flex: 1 1 150px; }
+  .wx-chip small { display: block; font-weight: 600; color: var(--ink-muted); font-size: 0.74rem; }
+  .day-note { margin-top: 12px; font-size: 0.82rem; color: var(--ink-sub); background: #fff8e6; border-radius: 12px; padding: 10px 14px; }
+
+  /* 操作 */
+  .key-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; max-width: 860px; margin: 0 auto; }
+  .key-item { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .key-item kbd { flex-shrink: 0; font-family: inherit; font-weight: 900; font-size: 0.78rem; background: #f3faf9; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 8px; padding: 2px 8px; color: var(--sea-deep); }
+
+  /* FAQ */
+  .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-q {
+    width: 100%; text-align: left; font-family: inherit; color: var(--ink); background: none; border: 0; cursor: pointer;
+    padding: 15px 18px; font-weight: 900; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .faq-q::after { content: "+"; font-size: 1.3rem; color: var(--sea); flex-shrink: 0; transition: transform 0.2s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a { display: none; padding: 0 18px 15px; font-size: 0.86rem; color: var(--ink-sub); }
+  .faq-item.open .faq-a { display: block; }
+
+  /* フッター */
+  .footer-cta { text-align: center; padding: 70px 0 40px; background: linear-gradient(180deg, transparent, rgba(31, 143, 134, 0.12)); border-top: 1px solid var(--line); }
+  .footer-icon { width: 96px; height: 96px; border-radius: 24px; display: block; margin: 0 auto 16px; box-shadow: 0 10px 24px rgba(20, 80, 120, 0.3); }
+  .footer-cta h2 { font-size: clamp(1.4rem, 3.6vw, 2.1rem); font-weight: 900; margin-bottom: 10px; }
+  .footer-cta p { color: var(--ink-sub); margin: 0 auto 26px; font-size: 0.93rem; max-width: 520px; }
+  .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin: 30px 0 18px; font-size: 0.84rem; }
+  .footer-links a { color: var(--ink-sub); text-decoration: none; }
+  .footer-links a:hover { color: var(--sea); }
+  .copy { font-size: 0.74rem; color: var(--ink-muted); }
+
+  .floating-play-cta {
+    display: none; position: fixed; bottom: 16px; right: 16px; z-index: 95;
+    background: linear-gradient(135deg, var(--roof), #f29a5b); color: #fff; text-decoration: none;
+    padding: 11px 20px; border-radius: 999px; font-size: 0.9rem; font-weight: 900;
+    box-shadow: 0 6px 18px rgba(150, 60, 40, 0.35);
+  }
+
+  @media (max-width: 960px) { .nav-links { gap: 12px; } .nav-links a { font-size: 0.8rem; } }
+  @media (max-width: 860px) { .demo-box { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } .adv-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .mobile-quick-nav { display: flex; }
+    .floating-play-cta { display: inline-flex; }
+    .btn-huge-play { width: 100%; padding: 15px 20px; font-size: 1.08rem; }
+    .hero-sun { width: 64px; height: 64px; top: 64px; right: -14px; }
+    .hero.sunset .hero-sun { top: 150px; }
+    .hero.night .hero-sun { width: 48px; height: 48px; right: 6px; }
+    .hero-cloud.c1 { top: 150px; left: -30px; width: 96px; height: 30px; }
+    .hero-cloud.c2 { top: 196px; left: auto; right: -20px; }
+    .demo-box, .day-box { padding: 16px; }
+    .feat-card, .step, .adv-card { padding: 16px; }
+    .brand-text small { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <div class="nav-left">
+      <a href="#" id="portalNav" class="btn-back-portal">⬅️ ポータル</a>
+      <a href="#top" class="brand">
+        <img src="きらめく南国島と珊瑚帆船.png" alt="アイラ アイコン">
+        <span class="brand-text">アイラ<small>ISLA</small></span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#start">はじめかた</a></li>
+      <li><a href="#koro">コロの命令</a></li>
+      <li><a href="#features">できること</a></li>
+      <li><a href="#adventure">海と空</a></li>
+      <li><a href="#places">島の場所</a></li>
+      <li><a href="#faq">質問</a></li>
+      <li><a href="index.html" class="btn-play-nav">🏝️ 島へ行く</a></li>
+    </ul>
+  </div>
+  <nav class="mobile-quick-nav" aria-label="目次">
+    <a href="#start">🎨 はじめかた</a>
+    <a href="#koro">🐻 コロの命令</a>
+    <a href="#features">🏠 できること</a>
+    <a href="#adventure">🐢 海と空</a>
+    <a href="#places">🗺️ 島の場所</a>
+    <a href="#keys">🎮 操作</a>
+    <a href="#faq">❓ 質問</a>
+  </nav>
+</header>
+
+<main id="top">
+  <!-- ヒーロー -->
+  <section class="hero" id="hero">
+    <div class="hero-sun" aria-hidden="true"></div>
+    <div class="hero-star" style="top:40px; left:14%;" aria-hidden="true"></div>
+    <div class="hero-star" style="top:96px; left:32%;" aria-hidden="true"></div>
+    <div class="hero-star" style="top:60px; left:70%;" aria-hidden="true"></div>
+    <div class="hero-star" style="top:180px; left:8%;" aria-hidden="true"></div>
+    <div class="hero-star" style="top:210px; left:88%;" aria-hidden="true"></div>
+    <div class="hero-cloud c1" aria-hidden="true"></div>
+    <div class="hero-cloud c2" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-tag">🌴 のんびり島ぐらしゲーム</div>
+      <h1 class="hero-logo" id="heroLogo">
+        <img id="heroLogoImg" src="logo/day.png" alt="アイラ ISLA" width="1000" height="500">
+        <span class="logo-text">アイラ</span>
+      </h1>
+      <p class="hero-catch">描いたキャラが、島でくらしだす。</p>
+      <p class="hero-sub">
+        自分で描いたキャラで、小さな島ぐらしをはじめよう。<br>
+        仲間の「コロ」に命令カードで仕事をたのんで、家・工場・博物館・船まで。<br>
+        深い海、ウミガメ、そして雲の上まで、島はどこまでも広がります。
+      </p>
+      <a href="index.html" class="btn-huge-play">🏝️ 島ぐらしをはじめる</a>
+      <div class="hero-time" id="heroTime"></div>
+    </div>
+  </section>
+
+  <!-- 数字 -->
+  <section class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">59<small>種</small></div>
+        <div class="stat-label">🐟 つれる魚・とれる虫</div>
+        <div class="stat-sub">魚35種・虫24種。夜だけ・雨の日だけ・深い海だけの子も</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5<small>つ</small></div>
+        <div class="stat-label">🌦️ 日がわりの天気</div>
+        <div class="stat-sub">晴れ・くもり・雨・かみなり・雪</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">地下3<small>階</small></div>
+        <div class="stat-label">⛏️ 深いどうくつ</div>
+        <div class="stat-sub">鉄・石炭・溶岩がとれる</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1<small>時間</small></div>
+        <div class="stat-label">🕐 島の1日</div>
+        <div class="stat-sub">本物の時計で、朝・昼・夜がめぐる</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- はじめかた -->
+  <section id="start" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">HOW TO START</span>
+      <h2 class="section-title">はじめかたは、3ステップ</h2>
+      <p class="section-desc">インストールも登録もいりません。ブラウザで開くだけで、すぐに島へ行けます。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-no">1</div>
+        <h3>🎨 キャラをつくる</h3>
+        <p>指やマウスで自分で描くか、好きな画像をえらぶか、用意された何体かの候補からえらびます。候補のキャラは、毛の色・もよう・目・服・ぼうしなどをキャラメイクできます。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">2</div>
+        <h3>🌳 木と石をあつめる</h3>
+        <p>島を歩いて、木材や石をあつめよう。仲間のコロに命令カードをわたせば、かわりにあつめて倉庫へ運んでくれます。</p>
+      </div>
+      <div class="step">
+        <div class="step-no">3</div>
+        <h3>🏠 島をそだてる</h3>
+        <p>材料がそろったら、家・橋・お店・灯台などを建てよう。住民がひっこしてきて、島がにぎやかになっていきます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- コロの命令 体験 -->
+  <section id="koro" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">TRY IT</span>
+      <h2 class="section-title">コロに命令カードをわたしてみよう</h2>
+      <p class="section-desc">カードを上から順に1枚ずつ実行する、やさしいプログラミング。「くり返す」を入れると、ずっと働いてくれます。</p>
+    </div>
+    <div class="demo-box">
+      <div class="demo-canvas-wrap">
+        <canvas id="koroCanvas" width="440" height="260" aria-label="コロが命令カードのとおりに動くようす"></canvas>
+      </div>
+      <div class="demo-side">
+        <h3>🐻 見本の命令をえらぶ</h3>
+        <p>ゲームに入っている3つの見本と同じ並びです。ボタンをおすと、コロの動きが変わります。</p>
+        <div class="preset-row" id="presetRow"></div>
+        <div class="card-row" id="cardRow" aria-live="polite"></div>
+        <div class="demo-count" id="demoCount">倉庫に運んだ回数：0回</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- できること -->
+  <section id="features" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">WHAT YOU CAN DO</span>
+      <h2 class="section-title">島でできること</h2>
+      <p class="section-desc">急がなくて大丈夫。自分のペースで、やりたいことから進められます。</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-emoji">🏡</div>
+        <h3>家づくりと住民</h3>
+        <p>一軒家・アパート（3人）・マンション（5人）を建てて、住民をむかえよう。住民には4つのせいかくがあり、話しかけるとおねがいごとやヒントをくれます。家は広くしたり、部屋や2階を足したりできます。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🎣</div>
+        <h3>つりと虫とり・ずかん</h3>
+        <p>海のそばでつり、虫には「あみをふる」。夜だけ・雨の日だけ・船の上だけ・深い海だけの生き物もいます。つかまえた子はずかんにのり、お店で売ることもできます。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🥕</div>
+        <h3>畑とくだもの</h3>
+        <p>好きな場所を自分でたがやして、にんじん・トマト・いちご・かぼちゃ・綿を育てよう。雨の日は早く育ち、雨をたくさんあびると金色の作物ができることも。みかん・もも・りんごの木もあります。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🏭</div>
+        <h3>工場づくり</h3>
+        <p>溶鉱炉で木炭や鉄のべ棒、精錬所で純鉄、製材所で板、レンガ工場でレンガ、ガラス工場でガラス、布の工場で布、ジュース工場でくだもののジュース。入れておけば、遊んでいない間もできあがります。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🪑</div>
+        <h3>組み立て工場とかざり</h3>
+        <p>板・レンガ・ガラス・布・純鉄から、いす・ソファ・街灯・旗・いかりのかざり・灯台の模型などを作れます。お店のビーチチェアやハンモックも。もちものとお店は、なかまごとにしぼりこめます。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">⚡</div>
+        <h3>雷と電気</h3>
+        <p>かみなりの日に避雷針を立てておくと、電気がたまります。高い所ほど落ちやすく、たまに磁石も。磁石があれば風車の発電所が建てられます。電気がたまると、夜の街灯がともります。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🫙</div>
+        <h3>お天気ビン</h3>
+        <p>組み立て工場で作れる、ふしぎなビン。使うと、その日の天気を自分でえらべます。雨で畑を育てたい日も、雷で電気をためたい日も。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🏛️</div>
+        <h3>博物館と海の底</h3>
+        <p>見つけた魚や虫、めずらしい物を寄付して展示しよう。エレベーターを直すと、ガラスの道から海の底をながめられます。サンゴのあさせ・ガラスのドーム・海草の森・深い海、そして沈没船も。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">🌳</div>
+        <h3>道・木・花で島づくり</h3>
+        <p>道を自分でかいたり、木を植えかえたり、花をつんで別の場所に植えたり。かざりを好きな場所に置いて、自分だけの島にしよう。</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-emoji">📋</div>
+        <h3>おねがい掲示板と記録</h3>
+        <p>役所の前の掲示板には、毎日3まいのおねがいがはられます。とどけるとコインがもらえ、たくさんかなえるとかざりも。島の記録では、これまでの歩みをメダルつきでふりかえれます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 海と空のぼうけん -->
+  <section id="adventure" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">ADVENTURE</span>
+      <h2 class="section-title">海へ、そして空へ</h2>
+      <p class="section-desc">島ぐらしになれてきたら、もっと遠くへ。船で沖へ出たり、金色のつるをのぼったり。</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card sea">
+        <div class="adv-emoji">⛵</div>
+        <h3>船と、いかり</h3>
+        <p>造船所で船をつくって、自分で操縦しよう。大きな帆船に作りかえたり、色や帆のもようをえらんだりもできます。いかりを下ろせば、とまった船の甲板を歩いたり、すわったり、そこからつりをしたり。</p>
+        <span class="tagline">海のきらきらで、宝さがしも</span>
+      </div>
+      <div class="adv-card deep">
+        <div class="adv-emoji">🦑</div>
+        <h3>深い海と、まぼろしの魚</h3>
+        <p>沖のいちばん外側は、水がこい青の「深い海」。そこでしか釣れない魚が5種類います。リュウグウノツカイ、チョウチンアンコウ、ダイオウイカ、メンダコ、そしてシーラカンス。</p>
+        <span class="tagline">めったに出ない、とっておき</span>
+      </div>
+      <div class="adv-card turtle">
+        <div class="adv-emoji">🐢</div>
+        <h3>ウミガメに会いに</h3>
+        <p>船で沖へ出ると、海面すれすれをゆっくり泳ぐウミガメに出会えることがあります。ときどき顔を出して息つぎ。会えた日と回数は、ずかんに記録されます。</p>
+        <span class="tagline">深い海にも泳いでいるよ</span>
+      </div>
+      <div class="adv-card sky">
+        <div class="adv-emoji">☁️</div>
+        <h3>金色のつると、雲の上</h3>
+        <p>はらっぱの島の「ふしぎな土」に金色のつるを植えると、日ごとにのびて、やがて雲までとどきます。のぼった先は、ふわふわの雲の上。下には自分の島が見えます。雲のわたや星のかけらをひろって、空のかざりを作ろう。</p>
+        <span class="tagline">夜は星空に</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 島の場所 -->
+  <section id="places" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">ISLANDS</span>
+      <h2 class="section-title">島は、つくるほど広がる</h2>
+      <p class="section-desc">橋をかけたり、役所で新しい島をつくったりして、行ける場所がふえていきます。</p>
+    </div>
+    <div class="isle-grid">
+      <div class="isle-chip"><div class="isle-name">🏝️ 大きい島</div><div class="isle-what">はじまりの島。家・お店・博物館・造船所・船乗り場</div></div>
+      <div class="isle-chip"><div class="isle-name">🗼 灯台の島</div><div class="isle-what">橋をかけるとわたれる。ももの木と灯台</div></div>
+      <div class="isle-chip"><div class="isle-name">🏢 役所の島</div><div class="isle-what">おねがい掲示板と島の記録。家を大きくしたり、新しい島をつくったり</div></div>
+      <div class="isle-chip"><div class="isle-name">🌾 はらっぱの島</div><div class="isle-what">広い島。畑・りんごの木・布の工場・ジュース工場・ふしぎな土</div></div>
+      <div class="isle-chip fac"><div class="isle-name">🏭 工場の島</div><div class="isle-what">溶鉱炉・精錬所・電気ばこ・製材所・レンガ・ガラス・組み立て工場</div></div>
+      <div class="isle-chip cave"><div class="isle-name">⛏️ どうくつ</div><div class="isle-what">大岩をくだいて、地下3階まで</div></div>
+      <div class="isle-chip sea"><div class="isle-name">🐠 海の底</div><div class="isle-what">博物館のエレベーターから行ける</div></div>
+      <div class="isle-chip sea"><div class="isle-name">⛵ 島のまわりの海</div><div class="isle-what">船で自由に走りまわれる。いちばん外は深い海</div></div>
+      <div class="isle-chip sky"><div class="isle-name">☁️ 雲の上</div><div class="isle-what">金色のつるをのぼった先。雲の島とにじ</div></div>
+    </div>
+  </section>
+
+  <!-- 1日と天気 -->
+  <section id="day" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">ONE DAY</span>
+      <h2 class="section-title">島の1日と天気</h2>
+      <p class="section-desc">島の時間は、本物の時計といっしょに進みます。島の1日は、本物の1時間です。</p>
+    </div>
+    <div class="day-box">
+      <div style="font-size:0.85rem; font-weight:900;">🌅 朝 → ☀️ 昼 → 🌇 夕方 → 🌙 夜</div>
+      <div class="day-bar" aria-hidden="true">
+        <span style="width:17.5%; background:#33488a;"></span>
+        <span style="width:11.7%; background:#ffc9a0;"></span>
+        <span style="width:37.5%; background:#7fd3f7;"></span>
+        <span style="width:12.5%; background:#ffa860;"></span>
+        <span style="width:4.1%; background:#9a7cc0;"></span>
+        <span style="width:16.7%; background:#33488a;"></span>
+      </div>
+      <div class="wx-row">
+        <div class="wx-chip">☀️ 晴れ<small>いちばんよくある、おだやかな日</small></div>
+        <div class="wx-chip">☁️ くもり<small>空も海も、やさしい色に</small></div>
+        <div class="wx-chip">🌧️ 雨<small>畑が早く育つ。雨の日だけの生き物も</small></div>
+        <div class="wx-chip">⚡ かみなり<small>避雷針で電気と磁石をためるチャンス</small></div>
+        <div class="wx-chip">❄️ 雪<small>島がまっ白になる、とくべつな日</small></div>
+      </div>
+      <div class="day-note">🫙 お天気ビンを使えば、その日の天気を自分でえらべます。</div>
+    </div>
+  </section>
+
+  <!-- 操作 -->
+  <section id="keys" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">CONTROLS</span>
+      <h2 class="section-title">操作のしかた</h2>
+      <p class="section-desc">スマホでは、画面のスティックで歩いて、ボタンで集めたり話したりします。右上の「≡」から、メニューのアイコンがひらきます。パソコンでは、キーでも動かせます。</p>
+    </div>
+    <div class="key-grid">
+      <div class="key-item"><kbd>W A S D</kbd><span>歩く（矢印キーでもOK）</span></div>
+      <div class="key-item"><kbd>E</kbd><span>集める・話す・調べる（スペースでもOK）</span></div>
+      <div class="key-item"><kbd>Q</kbd><span>コロの命令</span></div>
+      <div class="key-item"><kbd>C</kbd><span>建てる</span></div>
+      <div class="key-item"><kbd>N</kbd><span>なかま</span></div>
+      <div class="key-item"><kbd>B</kbd><span>もちもの</span></div>
+      <div class="key-item"><kbd>M</kbd><span>地図</span></div>
+      <div class="key-item"><kbd>R</kbd><span>船のいかりを下ろす・上げる</span></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="container section-wrap">
+    <div class="section-head">
+      <span class="section-badge">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. お金はかかりますか？</button>
+        <div class="faq-a">かかりません。インストールも登録もいらず、ブラウザで開くだけで遊べます。</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. スマホでも遊べますか？</button>
+        <div class="faq-a">遊べます。画面のスティックで歩き、ボタンで集めたり話したりします。たて向きでも横向きでも遊べます。</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. ネットにつながっていなくても遊べますか？</button>
+        <div class="faq-a">島を立体で描く道具を、開いた時にネットから読みこんでいます。そのため、ネットにつながっている所で開いてください。</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. 島はどこに保存されますか？</button>
+        <div class="faq-a">遊んでいる端末の中に、自動で保存されます。次に開いた時は「つづきから」で続けられます。ブラウザのデータを消すと島も消えてしまうので、気をつけてください。</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. 遊んでいない間はどうなりますか？</button>
+        <div class="faq-a">島の時間は本物の時計といっしょに進みます。閉じている間も、畑の作物は育ち、溶鉱炉や工場に入れておいた材料は仕上がっていきます。かみなりの日なら、避雷針に電気がたまっていることも。</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. 描いた絵や名前は、どこかに送られますか？</button>
+        <div class="faq-a">送られません。キャラの絵も島のデータも、遊んでいる端末の中だけに保存されます。</div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">Q. ともだちの島へ行けますか？</button>
+        <div class="faq-a">いまはまだ行けません。遠くの島やともだちの島へのおでかけは、これからのアップデートで準備中です。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-cta">
+  <div class="container">
+    <img class="footer-icon" src="きらめく南国島と珊瑚帆船.png" alt="アイラ 公式アイコン">
+    <h2>きょうから、<span style="display:inline-block;">あなたの島ぐらし。</span></h2>
+    <p>描いたキャラといっしょに、のんびり島をそだてよう。</p>
+    <a href="index.html" class="btn-huge-play">🏝️ アイラをはじめる</a>
+    <div class="footer-links">
+      <a href="index.html">アイラで遊ぶ</a>
+      <a href="#" id="portalFoot">LOGICA PORTAL（総合トップ）</a>
+      <a href="#start">はじめかた</a>
+      <a href="#koro">コロの命令</a>
+      <a href="#features">できること</a>
+      <a href="#adventure">海と空</a>
+      <a href="#places">島の場所</a>
+      <a href="#keys">操作</a>
+      <a href="#faq">よくある質問</a>
+    </div>
+    <div class="copy">&copy; 2026 ISLA Project. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<a href="index.html" class="floating-play-cta">🏝️ 島へ行く</a>
+
+<script>
+'use strict';
+/* ============================================================
+   0. 時間で、空とロゴを変える（ゲームのタイトル画面と同じ3まい）
+   ============================================================ */
+(function () {
+  const h = new Date().getHours();
+  const kind = h >= 5 && h < 16 ? 'day' : h >= 16 && h < 19 ? 'sunset' : 'night';
+  const hero = document.getElementById('hero');
+  const wrap = document.getElementById('heroLogo');
+  const img = document.getElementById('heroLogoImg');
+  const label = { day: '☀️ いまの島は、昼', sunset: '🌇 いまの島は、夕方', night: '🌙 いまの島は、夜' };
+  if (kind !== 'day') hero.classList.add(kind);
+  img.addEventListener('error', () => {
+    if (img.dataset.tried !== '1' && kind !== 'day') { img.dataset.tried = '1'; img.src = 'logo/day.png'; return; }
+    wrap.classList.add('noimg');
+  });
+  img.src = 'logo/' + kind + '.png';
+  document.getElementById('heroTime').textContent = label[kind];
+})();
+
+/* ============================================================
+   1. コロの命令 体験（ゲームの命令カード・見本と同じ並び）
+   ============================================================ */
+const OPS = {
+  tree:  { name: '木を探す',   col: '#4a9a55' },
+  rock:  { name: '岩を探す',   col: '#71858e' },
+  get:   { name: '集める',     col: '#d9674b' },
+  store: { name: '倉庫へ運ぶ', col: '#a06c36' },
+  loop:  { name: 'くり返す',   col: '#23807d' }
+};
+const PRESETS = [
+  ['木材あつめ', 'tree get store loop'],
+  ['石あつめ', 'rock get store loop'],
+  ['木と石を交互に', 'tree get store rock get store loop']
+];
+const SPOT = { tree: { x: 330, y: 78 }, rock: { x: 318, y: 196 }, store: { x: 88, y: 150 } };
+
+const cvs = document.getElementById('koroCanvas');
+const g = cvs.getContext('2d');
+const cardRow = document.getElementById('cardRow');
+const countBox = document.getElementById('demoCount');
+const presetRow = document.getElementById('presetRow');
+
+let prog = [], pc = 0, koro = { x: 140, y: 150 }, target = null, wait = 0, carry = null, trips = 0, popT = 0, popTxt = '';
+let lastFound = 'tree';
+
+function setPreset(i) {
+  prog = PRESETS[i][1].split(' ');
+  pc = 0; target = null; wait = 0; carry = null; trips = 0; popT = 0; popTxt = ''; lastFound = prog[0] === 'rock' ? 'rock' : 'tree';
+  presetRow.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+  cardRow.textContent = '';
+  prog.forEach(op => {
+    const c = document.createElement('span');
+    c.className = 'op-card';
+    c.style.background = OPS[op].col;
+    c.textContent = OPS[op].name;
+    cardRow.append(c);
+  });
+  countBox.textContent = '倉庫に運んだ回数：0回';
+  markCard();
+}
+function markCard() { [...cardRow.children].forEach((c, j) => c.classList.toggle('now', j === pc)); }
+
+PRESETS.forEach((p, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'preset-btn'; b.textContent = p[0];
+  b.addEventListener('click', () => setPreset(i));
+  presetRow.append(b);
+});
+
+function step(dt) {
+  if (wait > 0) { wait -= dt; return; }
+  const op = prog[pc];
+  if (!op) return;
+  if (op === 'loop') { pc = 0; markCard(); wait = 0.25; return; }
+  if (op === 'tree' || op === 'rock' || op === 'store') {
+    if (!target) target = SPOT[op];
+    const dx = target.x - koro.x, dy = target.y - koro.y, d = Math.hypot(dx, dy);
+    const sp = 120 * dt;
+    if (d > sp + 30) { koro.x += dx / d * sp; koro.y += dy / d * sp; return; }
+    target = null;
+    if (op === 'store' && carry) { trips++; countBox.textContent = `倉庫に運んだ回数：${trips}回`; popTxt = carry === 'tree' ? '木材をしまった！' : '石をしまった！'; popT = 1.2; carry = null; }
+    if (op !== 'store') lastFound = op;
+    pc++; markCard(); wait = 0.3; return;
+  }
+  if (op === 'get') { carry = lastFound; popTxt = lastFound === 'tree' ? '木材ゲット！' : '石ゲット！'; popT = 1; pc++; markCard(); wait = 0.9; }
+}
+
+function drawTree(x, y) {
+  g.fillStyle = '#8a5a38'; g.fillRect(x - 5, y, 10, 22);
+  g.fillStyle = '#3f8f4a'; g.beginPath(); g.arc(x, y - 6, 24, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#5fbf68'; g.beginPath(); g.arc(x - 6, y - 12, 12, 0, Math.PI * 2); g.fill();
+}
+function drawRock(x, y) {
+  g.fillStyle = '#8a979c'; g.beginPath();
+  g.moveTo(x - 26, y + 14); g.lineTo(x - 18, y - 10); g.lineTo(x + 4, y - 18); g.lineTo(x + 24, y - 4); g.lineTo(x + 28, y + 14); g.closePath(); g.fill();
+  g.fillStyle = '#b5c0c3'; g.beginPath(); g.moveTo(x - 14, y - 6); g.lineTo(x + 2, y - 13); g.lineTo(x + 6, y - 2); g.closePath(); g.fill();
+}
+function drawStore(x, y) {
+  g.fillStyle = '#f6e3c0'; g.fillRect(x - 34, y - 14, 68, 42);
+  g.fillStyle = '#e9775b'; g.beginPath(); g.moveTo(x - 42, y - 12); g.lineTo(x, y - 44); g.lineTo(x + 42, y - 12); g.closePath(); g.fill();
+  g.fillStyle = '#a06c36'; g.fillRect(x - 11, y + 4, 22, 24);
+  g.fillStyle = '#33403f'; g.font = 'bold 12px sans-serif'; g.textAlign = 'center'; g.fillText('倉庫', x, y + 44);
+}
+function drawKoro(x, y, t) {
+  const bob = Math.sin(t * 8) * 2;
+  g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.ellipse(x, y + 22, 18, 5, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#8f6248';
+  g.beginPath(); g.arc(x - 13, y - 16 + bob, 7, 0, Math.PI * 2); g.arc(x + 13, y - 16 + bob, 7, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.arc(x, y + bob, 20, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#ecd0ab'; g.beginPath(); g.ellipse(x, y + 6 + bob, 10, 8, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#33403f';
+  g.beginPath(); g.arc(x - 7, y - 4 + bob, 2.6, 0, Math.PI * 2); g.arc(x + 7, y - 4 + bob, 2.6, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#5aa9e6'; g.fillRect(x - 14, y + 12 + bob, 28, 5);
+  if (carry) {
+    if (carry === 'tree') { g.fillStyle = '#b97f4c'; g.fillRect(x - 12, y - 40 + bob, 24, 8); g.fillStyle = '#d9a066'; g.fillRect(x - 12, y - 40 + bob, 4, 8); }
+    else { g.fillStyle = '#9aa7ad'; g.beginPath(); g.arc(x, y - 36 + bob, 8, 0, Math.PI * 2); g.fill(); }
+  }
+}
+function roundBox(x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+function draw(t) {
+  const W = cvs.width, H = cvs.height;
+  g.fillStyle = '#5fb4d8'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#fbf1cf'; g.beginPath(); g.ellipse(W / 2, H / 2, W / 2 - 6, H / 2 - 8, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#7cc46a'; g.beginPath(); g.ellipse(W / 2, H / 2, W / 2 - 24, H / 2 - 24, 0, 0, Math.PI * 2); g.fill();
+  drawStore(SPOT.store.x, SPOT.store.y);
+  drawTree(SPOT.tree.x + 22, SPOT.tree.y - 4); drawTree(SPOT.tree.x - 20, SPOT.tree.y + 6);
+  drawRock(SPOT.rock.x, SPOT.rock.y);
+  drawKoro(koro.x, koro.y, t);
+  if (popT > 0) {
+    g.globalAlpha = Math.min(1, popT * 2);
+    g.font = 'bold 14px sans-serif'; g.textAlign = 'center';
+    const w = g.measureText(popTxt).width + 18, px = Math.min(W - w / 2 - 6, Math.max(w / 2 + 6, koro.x)), py = koro.y - 58;
+    g.fillStyle = 'rgba(255,255,255,0.95)'; roundBox(px - w / 2, py - 16, w, 24, 10); g.fill();
+    g.fillStyle = '#146f69'; g.fillText(popTxt, px, py + 1);
+    g.globalAlpha = 1;
+  }
+}
+let prev = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+  step(dt); if (popT > 0) popT -= dt;
+  draw(now / 1000);
+  requestAnimationFrame(frame);
+}
+setPreset(0);
+requestAnimationFrame(frame);
+
+/* ============================================================
+   2. よくある質問・ポータル
+   ============================================================ */
+document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
+  const open = q.parentElement.classList.toggle('open');
+  q.setAttribute('aria-expanded', String(open));
+}));
+
+function openLogicaPortal(e) {
+  e.preventDefault();
+  const h = location.hostname, isLocal = location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1';
+  location.href = isLocal ? '../ロジカ・ポータル/index.html' : 'https://bio-labo.github.io/';
+}
+document.getElementById('portalNav').addEventListener('click', openLogicaPortal);
+document.getElementById('portalFoot').addEventListener('click', openLogicaPortal);
+</script>
+</body>
+</html>
